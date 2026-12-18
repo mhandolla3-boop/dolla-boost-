@@ -99,7 +99,22 @@ footer{text-align:center;color:#777;padding:25px}
 
 <footer>DOLLA BOOST © 2026<br>Real growth. No fake followers.</footer>
 
-<script>
+<script>document.addEventListener("DOMContentLoaded", function () {
+  const button = document.getElementById("startBtn");
+  const username = document.getElementById("username");
+  const welcome = document.getElementById("welcome");
+
+  button.addEventListener("click", function () {
+    const name = username.value.trim().replace(/^@/, "");
+
+    if (!name) {
+      welcome.textContent = "Please enter your Instagram username.";
+      return;
+    }
+
+    welcome.textContent = "Welcome @" + name + "! Let's grow! 🚀";
+  });
+});
 function saveProfile(){
  let name=document.getElementById('username').value.trim();
  if(!name)return alert('Enter your Instagram username');
