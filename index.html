@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOLLA BOOST</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#090912;
+ color:white;
+ padding:20px;
+}
+header{text-align:center;padding:25px 0}
+.logo{font-size:35px;font-weight:bold;color:#c45cff}
+.logo span{color:white}
+p{color:#aaa;line-height:1.5}
+.card{
+ background:#171725;
+ border:1px solid #303047;
+ border-radius:16px;
+ padding:20px;
+ margin:18px 0;
+}
+h2{font-size:20px}
+input{
+ width:100%;padding:15px;
+ background:#090912;color:white;
+ border:1px solid #45455b;
+ border-radius:10px;margin:10px 0;
+}
+button{
+ width:100%;padding:15px;
+ background:#a83df5;color:white;
+ border:0;border-radius:10px;
+ font-size:16px;font-weight:bold;
+ margin-top:10px;
+}
+.task{padding:12px 0;border-bottom:1px solid #333}
+.task input{width:auto}
+.task label{color:#eee}
+.progress{
+ background:#333;height:10px;
+ border-radius:20px;overflow:hidden;
+}
+#bar{background:#bc50ff;width:0%;height:100%}
+footer{text-align:center;color:#777;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">DOLLA <span>BOOST</span></div>
+<p>Grow your Instagram. Build your influence.</p>
+</header>
+
+<div class="card">
+<h2>🚀 Welcome to DOLLA BOOST</h2>
+<p>Your daily Instagram organic growth assistant.</p>
+<input id="username" placeholder="Enter your Instagram username">
+<button onclick="saveProfile()">Start Growing</button>
+<p id="welcome"></p>
+</div>
+
+<div class="card">
+<h2>📈 Your Daily Growth Mission</h2>
+<p>Complete these activities to grow your audience.</p>
+
+<div class="progress"><div id="bar"></div></div>
+<p id="count">0 of 5 completed</p>
+
+<div id="tasks">
+<div class="task"><label><input type="checkbox"> Post one quality Reel</label></div>
+<div class="task"><label><input type="checkbox"> Engage with 10 accounts in your niche</label></div>
+<div class="task"><label><input type="checkbox"> Reply to all comments</label></div>
+<div class="task"><label><input type="checkbox"> Share 3 Instagram stories</label></div>
+<div class="task"><label><input type="checkbox"> Connect with 5 genuine creators</label></div>
+</div>
+</div>
+
+<div class="card">
+<h2>💡 Growth Tips</h2>
+<p>1. Use trending audio relevant to your content.</p>
+<p>2. Make your first 3 seconds interesting.</p>
+<p>3. Post consistently.</p>
+<p>4. Use relevant hashtags.</p>
+<p>5. Build genuine relationships with followers.</p>
+</div>
+
+<div class="card">
+<h2>🎯 Your Target</h2>
+<p>Build your Instagram audience one genuine follower at a time.</p>
+<h1 style="color:#c45cff">10,000+</h1>
+<p>Our community growth goal.</p>
+</div>
+
+<footer>DOLLA BOOST © 2026<br>Real growth. No fake followers.</footer>
+
+<script>
+function saveProfile(){
+ let name=document.getElementById('username').value.trim();
+ if(!name)return alert('Enter your Instagram username');
+ localStorage.setItem('dollaUser',name);
+ document.getElementById('welcome').innerText='Welcome @'+name+'! Let’s grow!';
+}
+const checks=document.querySelectorAll('#tasks input');
+function update(){
+ let done=[...checks].filter(c=>c.checked).length;
+ document.getElementById('count').innerText=done+' of 5 completed';
+ document.getElementById('bar').style.width=(done/5*100)+'%';
+}
+checks.forEach(c=>c.addEventListener('change',update));
+</script>
+
+</body>
+</html>
