@@ -60,6 +60,54 @@ footer{text-align:center;color:#777;padding:25px}
 <div class="card">
 <h2>🚀
 <div class="card">
+<h2>🏆 DOLLA BOOST Missions</h2>
+<p>Complete your daily missions and earn points!</p>
+
+<h1 id="points">0 Points</h1>
+<p id="missionCount">0 of 5 missions completed</p>
+
+<div class="progress">
+<div id="missionBar" style="width:0%;height:100%;background:#bc50ff"></div>
+</div>
+
+<div id="missions">
+<label class="task"><input type="checkbox"> Post one quality Reel (+10)</label>
+<label class="task"><input type="checkbox"> Reply to comments (+10)</label>
+<label class="task"><input type="checkbox"> Share one Story (+10)</label>
+<label class="task"><input type="checkbox"> Engage with 10 creators (+10)</label>
+<label class="task"><input type="checkbox"> Create an engaging caption (+10)</label>
+</div>
+
+<p id="missionMessage">Your growth journey starts today!</p>
+</div>
+
+<script>
+const missionChecks = document.querySelectorAll("#missions input");
+
+function updateMissions(){
+ let done = [...missionChecks].filter(c=>c.checked).length;
+ document.getElementById("points").textContent = (done*10)+" Points";
+ document.getElementById("missionCount").textContent =
+ done+" of 5 missions completed";
+ document.getElementById("missionBar").style.width =
+ (done/5*100)+"%";
+ document.getElementById("missionMessage").textContent =
+ done===5 ? "Amazing! All missions completed! 🔥" :
+ "Keep going! You're doing great!";
+ localStorage.setItem("dollaMissions",
+ JSON.stringify([...missionChecks].map(c=>c.checked)));
+}
+
+missionChecks.forEach(c=>c.addEventListener("change",updateMissions));
+
+const savedMissions = JSON.parse(
+ localStorage.getItem("dollaMissions") || "[]"
+);
+missionChecks.forEach((c,i)=>c.checked=!!savedMissions[i]);
+updateMissions();
+</script>
+
+<div class="card">
 <h2>📊 Followers Tracker</h2>
 
 <p>Current Instagram followers</p>
