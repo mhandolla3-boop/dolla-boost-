@@ -1,52 +1,43 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DOLLA BOOST</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOLLA BOOST PRO</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
+ margin:0;padding:20px;
+ background:#090912;color:white;
  font-family:Arial,sans-serif;
- background:#090912;
- color:white;
- padding:20px;
 }
 header{text-align:center;padding:25px 0}
-.logo{font-size:35px;font-weight:bold;color:#c45cff}
+.logo{font-size:34px;font-weight:bold;color:#c45cff}
 .logo span{color:white}
 p{color:#aaa;line-height:1.5}
 .card{
- background:#171725;
- border:1px solid #303047;
- border-radius:16px;
- padding:20px;
- margin:18px 0;
+ background:#171725;border:1px solid #303047;
+ border-radius:16px;padding:20px;margin:18px 0;
 }
 h2{font-size:20px}
-input{
- width:100%;padding:15px;
+input[type=text],input[type=number]{
+ width:100%;padding:14px;margin:10px 0;
  background:#090912;color:white;
- border:1px solid #45455b;
- border-radius:10px;margin:10px 0;
+ border:1px solid #45455b;border-radius:10px;
 }
 button{
  width:100%;padding:15px;
  background:#a83df5;color:white;
  border:0;border-radius:10px;
- font-size:16px;font-weight:bold;
- margin-top:10px;
+ font-size:16px;font-weight:bold;margin-top:10px;
 }
-.task{padding:12px 0;border-bottom:1px solid #333}
-.task input{width:auto}
-.task label{color:#eee}
-.progress{
- background:#333;height:10px;
- border-radius:20px;overflow:hidden;
-}
-#bar{background:#bc50ff;width:0%;height:100%}
+.progress{background:#333;height:12px;border-radius:20px;overflow:hidden}
+.bar{background:#bc50ff;width:0%;height:100%}
+.task{display:block;padding:13px 0;border-bottom:1px solid #333;color:white}
+.task input{margin-right:10px}
+.stat{font-size:32px;color:#c45cff;font-weight:bold}
 footer{text-align:center;color:#777;padding:25px}
 </style>
 </head>
@@ -54,20 +45,38 @@ footer{text-align:center;color:#777;padding:25px}
 
 <header>
 <div class="logo">DOLLA <span>BOOST</span></div>
-<p>Grow your Instagram. Build your influence.</p>
+<p>Grow your influence. Build your community.</p>
 </header>
 
 <div class="card">
-<h2>🚀
+<h2>👋 Welcome to DOLLA BOOST</h2>
+<p>Enter your Instagram username.</p>
+<input type="text" id="username" placeholder="quami_dolla">
+<button onclick="saveProfile()">Start Growing</button>
+<p id="welcome"></p>
+<button onclick="openInstagram()">Visit My Instagram</button>
+</div>
+
 <div class="card">
-<h2>🏆 DOLLA BOOST Missions</h2>
-<p>Complete your daily missions and earn points!</p>
-
-<h1 id="points">0 Points</h1>
-<p id="missionCount">0 of 5 missions completed</p>
-
+<h2>📊 Followers Tracker</h2>
+<p>Current followers</p>
+<input type="number" id="followers" min="0" value="5">
+<p>Target followers: 10,000</p>
+<div class="stat" id="percentage">0.05%</div>
 <div class="progress">
-<div id="missionBar" style="width:0%;height:100%;background:#bc50ff"></div>
+<div class="bar" id="followerBar"></div>
+</div>
+<p id="remaining">9,995 followers remaining</p>
+<button onclick="updateFollowers()">Update Progress</button>
+</div>
+
+<div class="card">
+<h2>🏆 DOLLA BOOST Daily Missions</h2>
+<p>Complete your missions and earn points.</p>
+<div class="stat" id="points">0 Points</div>
+<p id="missionCount">0 of 5 completed</p>
+<div class="progress">
+<div class="bar" id="missionBar"></div>
 </div>
 
 <div id="missions">
@@ -75,160 +84,79 @@ footer{text-align:center;color:#777;padding:25px}
 <label class="task"><input type="checkbox"> Reply to comments (+10)</label>
 <label class="task"><input type="checkbox"> Share one Story (+10)</label>
 <label class="task"><input type="checkbox"> Engage with 10 creators (+10)</label>
-<label class="task"><input type="checkbox"> Create an engaging caption (+10)</label>
+<label class="task"><input type="checkbox"> Write an engaging caption (+10)</label>
 </div>
-
 <p id="missionMessage">Your growth journey starts today!</p>
-</div>
-
-<script>
-const missionChecks = document.querySelectorAll("#missions input");
-
-function updateMissions(){
- let done = [...missionChecks].filter(c=>c.checked).length;
- document.getElementById("points").textContent = (done*10)+" Points";
- document.getElementById("missionCount").textContent =
- done+" of 5 missions completed";
- document.getElementById("missionBar").style.width =
- (done/5*100)+"%";
- document.getElementById("missionMessage").textContent =
- done===5 ? "Amazing! All missions completed! 🔥" :
- "Keep going! You're doing great!";
- localStorage.setItem("dollaMissions",
- JSON.stringify([...missionChecks].map(c=>c.checked)));
-}
-
-missionChecks.forEach(c=>c.addEventListener("change",updateMissions));
-
-const savedMissions = JSON.parse(
- localStorage.getItem("dollaMissions") || "[]"
-);
-missionChecks.forEach((c,i)=>c.checked=!!savedMissions[i]);
-updateMissions();
-</script>
-
-<div class="card">
-<h2>📊 Followers Tracker</h2>
-
-<p>Current Instagram followers</p>
-<input type="number" id="followers" value="5" min="0">
-
-<p>Target: 10,000 followers</p>
-
-<h1 id="progressText">0.05%</h1>
-
-<div class="progress">
-<div id="followerBar"
-style="background:#bc50ff;width:0.05%;height:100%">
-</div>
-</div>
-
-<p id="remaining">9,995 followers remaining</p>
-
-<button onclick="updateFollowers()">
-Update Progress
-</button>
-</div>
-
-<script>
-function updateFollowers(){
- const input = document.getElementById("followers");
- const count = Math.max(0, Number(input.value) || 0);
- const goal = 10000;
- const percent = Math.min(100, count / goal * 100);
-
- document.getElementById("progressText").textContent =
- percent.toFixed(2) + "%";
-
- document.getElementById("followerBar").style.width =
- percent + "%";
-
- document.getElementById("remaining").textContent =
- Math.max(0, goal-count).toLocaleString() +
- " followers remaining";
-
- localStorage.setItem("dollaFollowers", count);
-}
-
-window.addEventListener("load", function(){
- const saved = localStorage.getItem("dollaFollowers");
- if(saved !== null){
- document.getElementById("followers").value = saved;
- }
- updateFollowers();
-});
-</script>
- Welcome to DOLLA BOOST</h2>
-<p>Your daily Instagram organic growth assistant.</p>
-<input id="username" placeholder="Enter your Instagram username">
-<<button type="button" id="startBtn">Start Growing</button>
-<p id="welcome"></p>
-</div>
-
-<div class="card">
-<h2>📈 Your Daily Growth Mission</h2>
-<p>Complete these activities to grow your audience.</p>
-
-<div class="progress"><div id="bar"></div></div>
-<p id="count">0 of 5 completed</p>
-
-<div id="tasks">
-<div class="task"><label><input type="checkbox"> Post one quality Reel</label></div>
-<div class="task"><label><input type="checkbox"> Engage with 10 accounts in your niche</label></div>
-<div class="task"><label><input type="checkbox"> Reply to all comments</label></div>
-<div class="task"><label><input type="checkbox"> Share 3 Instagram stories</label></div>
-<div class="task"><label><input type="checkbox"> Connect with 5 genuine creators</label></div>
-</div>
 </div>
 
 <div class="card">
 <h2>💡 Growth Tips</h2>
-<p>1. Use trending audio relevant to your content.</p>
-<p>2. Make your first 3 seconds interesting.</p>
-<p>3. Post consistently.</p>
-<p>4. Use relevant hashtags.</p>
-<p>5. Build genuine relationships with followers.</p>
+<p>1. Make your Reels interesting in the first 3 seconds.</p>
+<p>2. Post consistently.</p>
+<p>3. Use relevant hashtags.</p>
+<p>4. Reply to genuine comments.</p>
+<p>5. Collaborate with creators in your niche.</p>
 </div>
 
-<div class="card">
-<h2>🎯 Your Target</h2>
-<p>Build your Instagram audience one genuine follower at a time.</p>
-<h1 style="color:#c45cff">10,000+</h1>
-<p>Our community growth goal.</p>
-</div>
+<footer>
+DOLLA BOOST PRO © 2026<br>
+Real growth. No fake followers.
+</footer>
 
-<footer>DOLLA BOOST © 2026<br>Real growth. No fake followers.</footer>
+<script>
+const goal=10000;
 
-<script>document.addEventListener("DOMContentLoaded", function () {
-  const button = document.getElementById("startBtn");
-  const username = document.getElementById("username");
-  const welcome = document.getElementById("welcome");
-
-  button.addEventListener("click", function () {
-    const name = username.value.trim().replace(/^@/, "");
-
-    if (!name) {
-      welcome.textContent = "Please enter your Instagram username.";
-      return;
-    }
-
-    welcome.textContent = "Welcome @" + name + "! Let's grow! 🚀";
-  });
-});
 function saveProfile(){
- let name=document.getElementById('username').value.trim();
- if(!name)return alert('Enter your Instagram username');
- localStorage.setItem('dollaUser',name);
- document.getElementById('welcome').innerText='Welcome @'+name+'! Let’s grow!';
+ const name=document.getElementById("username").value.trim().replace(/^@/,"");
+ const welcome=document.getElementById("welcome");
+ if(!name){
+  welcome.textContent="Please enter your Instagram username.";
+  return;
+ }
+ localStorage.setItem("dollaUser",name);
+ welcome.textContent="Welcome @"+name+"! Let's grow! 🚀";
 }
-const checks=document.querySelectorAll('#tasks input');
-function update(){
- let done=[...checks].filter(c=>c.checked).length;
- document.getElementById('count').innerText=done+' of 5 completed';
- document.getElementById('bar').style.width=(done/5*100)+'%';
-}
-checks.forEach(c=>c.addEventListener('change',update));
-</script>
 
+function openInstagram(){
+ const name=localStorage.getItem("dollaUser")||"quami_dolla";
+ window.open("https://www.instagram.com/"+encodeURIComponent(name)+"/","_blank");
+}
+
+function updateFollowers(){
+ const count=Math.max(0,Number(document.getElementById("followers").value)||0);
+ const percent=Math.min(100,count/goal*100);
+ document.getElementById("percentage").textContent=percent.toFixed(2)+"%";
+ document.getElementById("followerBar").style.width=percent+"%";
+ document.getElementById("remaining").textContent=Math.max(0,goal-count).toLocaleString()+" followers remaining";
+ localStorage.setItem("dollaFollowers",count);
+}
+
+const checks=document.querySelectorAll("#missions input");
+
+function updateMissions(){
+ const done=[...checks].filter(c=>c.checked).length;
+ document.getElementById("points").textContent=(done*10)+" Points";
+ document.getElementById("missionCount").textContent=done+" of 5 completed";
+ document.getElementById("missionBar").style.width=(done/5*100)+"%";
+ document.getElementById("missionMessage").textContent=done===5?"Amazing! All missions completed! 🔥":"Keep going! You're doing great!";
+ localStorage.setItem("dollaMissions",JSON.stringify([...checks].map(c=>c.checked)));
+}
+
+checks.forEach(c=>c.addEventListener("change",updateMissions));
+
+window.addEventListener("DOMContentLoaded",()=>{
+ const name=localStorage.getItem("dollaUser");
+ if(name){
+  document.getElementById("username").value=name;
+  document.getElementById("welcome").textContent="Welcome back @"+name+"!";
+ }
+ const followers=localStorage.getItem("dollaFollowers");
+ if(followers!==null)document.getElementById("followers").value=followers;
+ const missions=JSON.parse(localStorage.getItem("dollaMissions")||"[]");
+ checks.forEach((c,i)=>c.checked=!!missions[i]);
+ updateFollowers();
+ updateMissions();
+});
+</script>
 </body>
 </html>
