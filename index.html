@@ -141,54 +141,79 @@ function updateReal(){
 }
 
 function renderMissions(){
-  let area=document.getElementById("missions");
-  area.innerHTML="";
+  
+function renderMissions(){
+  const videos = [
+    "https://cdn.jsdelivr.net/gh/dlaneycreative-design/studio-open@main/pack-01/sally-first-day.mp4",
+    "https://cdn.jsdelivr.net/gh/dlaneycreative-design/studio-open@main/pack-01/chadwick-blaze-intro.mp4",
+    "https://cdn.jsdelivr.net/gh/dlaneycreative-design/studio-open@main/pack-01/sally-i-am-strong-loop.mp4",
+    "https://cdn.jsdelivr.net/gh/dlaneycreative-design/studio-open@main/pack-01/find-your-island-loop.mp4",
+    "https://cdn.jsdelivr.net/gh/dlaneycreative-design/studio-open@main/pack-01/lead-me-lord-loop.mp4"
+  ];
+
+  let area = document.getElementById("missions");
+  area.innerHTML = "";
+
   lessons.forEach((lesson,index)=>{
-    let done=dailyData.completed.includes(index);
-    let div=document.createElement("div");
-    div.className="mission";
-    let title=document.createElement("strong");
-    title.textContent="Lesson "+(index+1)+": "+lesson[0];
-    let desc=document.createElement("p");
-    desc.textContent=lesson[1];
-    let status=document.createElement("p");
-    status.className="small";
-    status.id="status"+index;
-    status.textContent=done?"✓ Completed · 100 demo followers earned":"Watch the lesson preview for 10 seconds.";
-    let button=document.createElement("button");
-    button.className=done?"secondary":"";
-    button.textContent=done?"Completed":"Watch lesson · Earn 100";
-    button.disabled=done;
-    button.id="watch"+index;
-    button.onclick=()=>watchLesson(index);
-    div.append(title,desc,status,button);
+    let done = dailyData.completed.includes(index);
+    let div = document.createElement("div");
+    div.className = "mission";
+
+    let title = document.createElement("strong");
+    title.textContent = "Video "+(index+1)+": "+lesson[0];
+
+    let video = document.createElement("video");
+    video.src = videos[index];
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.style.width = "100%";
+    video.style.maxHeight = "330px";
+    video.style.objectFit = "contain";
+    video.style.background = "#000";
+    video.style.borderRadius = "12px";
+    video.style.marginTop = "12px";
+
+    let status = document.createElement("p");
+    status.className = "small";
+    status.textContent = done ?
+      "✓ Completed · 100 demo points earned" :
+      "Watch the video until it finishes.";
+
+    let button = document.createElement("button");
+    button.textContent = done ? "Completed" : "Play Video";
+    button.disabled = done;
+
+    button.onclick = async ()=>{
+      try {
+        await video.play();
+        button.textContent = "Video playing...";
+      } catch(error) {
+        alert("Tap the play button on the video to start.");
+      }
+    };
+
+    video.onended = ()=>{
+      if(dailyData.completed.includes(index)) return;
+
+      dailyData.completed.push(index);
+      localStorage.setItem("dollaWatchDaily",
+        JSON.stringify(dailyData));
+
+      demoTotal += 100;
+      localStorage.setItem("dollaDemoTotal",demoTotal);
+
+      renderMissions();
+      alert("Congratulations! You earned 100 demo points!");
+    };
+
+    if(done) video.controls = false;
+
+    div.append(title,video,status,button);
     area.appendChild(div);
   });
-  updateDaily();
-}
 
-function watchLesson(index){
-  if(activeTimer!==null)return;
-  let button=document.getElementById("watch"+index);
-  let status=document.getElementById("status"+index);
-  let seconds=10;
-  button.disabled=true;
-  button.textContent="Lesson preview: "+seconds+" seconds";
-  status.textContent="Stay here while the lesson preview runs.";
-  activeTimer=setInterval(()=>{
-    seconds--;
-    button.textContent="Lesson preview: "+seconds+" seconds";
-    if(seconds<=0){
-      clearInterval(activeTimer);
-      activeTimer=null;
-      dailyData.completed.push(index);
-      localStorage.setItem("dollaWatchDaily",JSON.stringify(dailyData));
-      demoTotal+=100;
-      localStorage.setItem("dollaDemoTotal",demoTotal);
-      renderMissions();
-      alert("You earned 100 demo followers! 🎉");
-    }
-  },1000);
+  updateDaily();
 }
 
 function updateDaily(){
